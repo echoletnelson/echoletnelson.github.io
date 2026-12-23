@@ -423,6 +423,13 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
 .sgrid .mail-frame{max-width:none;height:auto;aspect-ratio:4/5}
 .snav{display:flex;align-items:center;gap:8px;margin-top:12px}.snav span{font-size:13px;color:var(--mute);margin-left:8px}
 .fb:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+.piece.fold{margin-bottom:28px}.piece.fold.open{margin-bottom:72px}
+.piece.fold .ptop{cursor:pointer;margin-bottom:0;align-items:center}.piece.fold.open .ptop{margin-bottom:20px}
+.piece.fold:not(.open) .flipbtns{display:none}
+.ptog{flex:none;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;transition:border-color .2s}
+.ptog:hover,.ptop:hover .ptog{border-color:var(--ink)}
+.ptog::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.piece.open .ptog::after{transform:translateY(2px) rotate(-135deg)}
 @media(max-width:820px){.sgrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.goal{grid-template-columns:1fr;gap:4px}}
 .hgrid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:32px;align-items:start}
 .etabs{display:inline-flex;border:1px solid var(--line);margin-bottom:12px}
@@ -541,7 +548,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
     </div>
 
     <div class="piece">
-      <div class="ptop"><div><span class="kind">Campaign · Product launch</span><h3>Digital Signage launch</h3><p>A launch campaign for Dutchie Digital Signage across video, social and the monthly product update.</p></div></div>
+      <div class="ptop"><div><span class="kind">Campaign · Product launch</span><h3>Digital Signage early access launch</h3><p>An early access launch campaign for Dutchie Digital Signage across video, social and the monthly product update.</p></div></div>
       <div class="cgrid">
         <figure class="cvid"><video src="media/built-for-this.mp4" poster="media/built-for-this-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Launch video</b><span>Built for This · 5 min</span></figcaption></figure>
         <a class="cupd" href="https://dutchie.com/business/dutchie-monthly-product-updates/november-2026-monthly-product-update" target="_blank" rel="noopener">
@@ -616,7 +623,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
           </div>
           <div class="mail-frame" id="gwFrame" tabindex="0" aria-label="Email preview, scroll to read"><img id="gwEmail" src="images/green-wednesday-email.jpg" alt="Green Wednesday prospect email: start sooner to reach further, send earlier across channels, triggered messages get clicked 1.5 to 2.5 times more, campaign ideas and a book a demo button" loading="lazy"></div>
         </div>
-        <figure class="gwv"><video src="media/green-wednesday-social.mp4" poster="media/green-wednesday-social-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Social animation</b><span>Green Wednesday · 47 sec</span></figcaption></figure>
+        <figure class="gwv"><video src="media/green-wednesday-social.mp4" poster="media/green-wednesday-social-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Social animation</b><span>Green Wednesday · Industry data report</span></figcaption></figure>
       </div>
     </div>
 
@@ -778,6 +785,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     document.querySelectorAll('.etabs button').forEach(x => x.setAttribute('aria-selected', x === b));
     gwImg.src = b.dataset.src; gwImg.alt = b.dataset.alt; gwFrame.scrollTop = 0;
   }));
+  document.querySelectorAll('#work-design .piece').forEach((p, i) => {
+    const top = p.querySelector('.ptop'), body = document.createElement('div');
+    body.className = 'pbody'; body.id = 'pbody' + i; body.hidden = true;
+    while (top.nextSibling) body.appendChild(top.nextSibling);
+    p.appendChild(body); p.classList.add('fold');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ptog'; b.textContent = 'View'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', body.id);
+    top.appendChild(b);
+    const set = o => { p.classList.toggle('open', o); body.hidden = !o; b.setAttribute('aria-expanded', o); b.textContent = o ? 'Hide' : 'View'; if (!o) body.querySelectorAll('video').forEach(v => v.pause()); else setTimeout(slUpd, 50); };
+    top.addEventListener('click', e => { if (e.target.closest('.flipbtns, a')) return; set(!p.classList.contains('open')); });
+  });
   addEventListener('hashchange', show);
   show();
   setTimeout(liUpdate, 50);
