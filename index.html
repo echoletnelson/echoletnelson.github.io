@@ -108,8 +108,8 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
 .brands span{font-size:13px;color:var(--mute)}
 .brands ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:20px 56px}
 .brands img{width:auto;display:block;opacity:.85}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brands img{filter:invert(1)}}
-:root[data-theme=dark] .brands img{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brands img,:root:not([data-theme=light]) .lead .client{filter:invert(1)}}
+:root[data-theme=dark] .brands img,:root[data-theme=dark] .lead .client{filter:invert(1)}
 .feat{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:96px 0 24px}
 .feat h2{font-size:clamp(28px,3.2vw,40px)}
 .feat a{font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}.feat a:hover{color:var(--accent)}
@@ -254,6 +254,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
 <style>
 .head h2{font-size:clamp(32px,4.2vw,50px);margin-bottom:16px}
 .head{margin-bottom:48px}
+.lead .client{display:inline-block;height:22px;width:auto;vertical-align:-4px;margin:0 3px;opacity:.85}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stat{background:var(--soft);padding:28px 24px}
 .stat b{display:block;font:400 clamp(34px,4vw,48px)/1 "Tenor Sans",sans-serif;letter-spacing:-.02em;margin-bottom:12px}
@@ -298,7 +299,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
   <div class="wrap">
     <div class="head">
       <h2>2025 organic social results</h2>
-      <p class="lead">LinkedIn, Instagram, Facebook and X.</p>
+      <p class="lead">For <img class="client" src="images/logos/dutchie.png" alt="Dutchie"> across LinkedIn, Instagram, Facebook and X.</p>
       <div class="story">
         <h3 class="sub">Where it started</h3>
         <p class="lead">Our socials were posting inconsistently, with little buy-in from the team or our customers.</p>
@@ -318,7 +319,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
     </div>
     <div class="lihead">
       <div>
-        <h3 class="sub">LinkedIn highlights</h3>
+        <h3 class="sub">Recent LinkedIn highlights</h3>
         <div class="linav"><button class="btn ghost" type="button" id="liPrev" aria-label="Previous posts">←</button><button class="btn ghost" type="button" id="liNext" aria-label="Next posts">→</button></div>
       </div>
     </div>
