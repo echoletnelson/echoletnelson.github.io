@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NCQKGVGY7W"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NCQKGVGY7W');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emma Nelson | Digital Marketer</title>
 <meta name="claude:search" content="A sleek personal marketing portfolio website with tabs for Home, About, Social, Work and Contact. Shows social media results as large figures, example social posts, and case study and product blog writing samples. Light, airy layout with soft cobalt and red color washes, an event recap video framed by social posts, elegant Tenor Sans headings, and small lime accents.">
@@ -879,6 +887,43 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     catch { copied.textContent = 'echoletnelson@gmail.com'; }
   });
 }
+</script>
+<script>
+/* Analytics events: résumé downloads, contact clicks, work clicks, video plays, sections viewed */
+(() => {
+  const send = (name, params) => { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} };
+  const where = () => (location.hash.slice(1) || 'home');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    const btn = e.target.closest('button');
+    if (a) {
+      const href = a.getAttribute('href') || '';
+      const label = (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      if (/Resume\.pdf$/i.test(href)) send('resume_download', { from_page: where() });
+      else if (/Certificate\.pdf$/i.test(href)) send('certificate_view', { from_page: where() });
+      else if (/linkedin\.com\/in\//i.test(href)) send('linkedin_profile_click', { from_page: where() });
+      else if (/linkedin\.com\/(feed|posts)/i.test(href)) send('linkedin_post_click', { post: label, from_page: where() });
+      else if (href.startsWith('mailto:')) send('email_click', { from_page: where() });
+      else if (/^https?:/i.test(href)) send('work_link_click', { link_text: label, link_url: href, from_page: where() });
+    }
+    if (btn && btn.id === 'copy') send('email_copy', { from_page: where() });
+    if (btn && btn.hasAttribute('aria-expanded')) setTimeout(() => {
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      const h = btn.closest('.piece') ? btn.closest('.piece').querySelector('h3') : btn.closest('h3, .lbl');
+      const name = (h ? h.textContent : btn.parentElement.textContent).trim().replace(/\s+/g, ' ').replace(/\s*(View|Hide)$/, '').slice(0, 80);
+      send('section_open', { section: name, from_page: where() });
+    }, 0);
+  }, true);
+  document.querySelectorAll('video').forEach(v => {
+    let sent = false;
+    v.addEventListener('play', () => {
+      if (sent || v.id === 'reel') return; sent = true;
+      const cap = v.closest('figure') && v.closest('figure').querySelector('figcaption b');
+      send('video_play', { video: cap ? cap.textContent.trim() : (v.getAttribute('src') || ''), from_page: where() });
+    });
+  });
+  addEventListener('hashchange', () => send('section_view', { section: where() }));
+})();
 </script>
 </body>
 </html>
