@@ -8,7 +8,20 @@
 <meta name="description" content="Emma Nelson is a New York B2B marketer specializing in content marketing, social media, product marketing, copywriting and SEO. See case studies, writing samples and social results.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://echoletnelson.github.io/">
-<meta property="og:image" content="https://echoletnelson.github.io/images/emma-about.jpg">
+<meta property="og:image" content="https://echoletnelson.github.io/images/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emma Nelson, digital marketer. Digital marketing to establish an identity.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emma Nelson | Digital Marketer">
+<meta name="twitter:description" content="Case studies, product writing and social results from a New York B2B marketer.">
+<meta name="twitter:image" content="https://echoletnelson.github.io/images/og-card.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#1845d6">
 <meta property="og:title" content="Emma Nelson | Digital Marketer">
 <meta property="og:description" content="Case studies, product writing and social results from a New York B2B marketer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +62,14 @@ nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;color:var(--
 nav a:hover{color:var(--ink)}
 nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
 nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;border-left:1px solid var(--line);border-radius:0}nav .navli:hover{color:var(--accent)}
-@media(max-width:560px){.logo{display:none}nav{gap:0}nav a{padding:9px 9px;font-size:13.5px}nav .navli{margin-left:2px;padding-left:10px}}
+@media(max-width:560px){header .wrap{flex-direction:column;align-items:flex-start;justify-content:center;height:auto;gap:2px;padding-top:12px;padding-bottom:2px}.logo{font-size:17px}.logo small{display:none}nav{gap:0;margin-left:-9px}nav a{padding:9px 9px;font-size:13.5px}nav .navli{margin-left:2px;padding-left:10px}}
+.role{display:block;margin-top:12px;font-size:13px;font-weight:500;color:var(--accent)}
+figcaption .role{margin-top:4px}
+.xp em.fl{font-style:normal;font-size:12px;font-weight:500;color:var(--mute);margin-left:2px;white-space:nowrap}.xp em.fl::before{content:"· "}
+.reelcap{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--mute)}
+.reelcap img{height:14px;width:auto;opacity:.85}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .reelcap img{filter:invert(1)}}
+:root[data-theme=dark] .reelcap img{filter:invert(1)}
 </style>
 <header>
   <div class="wrap">
@@ -130,10 +150,11 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
       </div>
       <div class="fan">
       <figure class="reel">
-        <video id="reel" src="media/decoded-recap.mp4" poster="media/decoded-recap-poster.jpg" autoplay muted playsinline preload="auto" aria-label="Event recap video for Decoded Entertainment"></video>
+        <video id="reel" src="media/decoded-recap.mp4" poster="media/decoded-recap-poster.jpg" fetchpriority="high" autoplay muted playsinline preload="auto" aria-label="Event promo video for Decoded Entertainment"></video>
         <button id="sound" type="button" aria-label="Turn sound on">Sound off</button>
         <button id="replay" type="button" aria-label="Replay video">↻ Replay</button>
       </figure>
+      <p class="reelcap">Event promo created for <img src="images/logos/decoded.png" alt="Decoded Entertainment"></p>
       </div>
     </div>
   </div>
@@ -160,26 +181,26 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
     <div class="cards" id="home-cards">
       <div class="col">
         <a class="card" href="https://dutchie.com/business/cannabis-retail-case-studies-customer-stories/the-botanist-e-commerce-pro-replatform-49-new-customers" target="_blank" rel="noopener">
-          <div class="img"><img src="images/botanist.jpg" alt="The Botanist budtenders at the dispensary counter" loading="lazy"></div>
+          <div class="img"><img src="images/botanist.jpg" alt="The Botanist budtenders at the dispensary counter" loading="lazy" decoding="async"></div>
           <div class="txt">
             <span class="kind">Case study</span>
             <h3>The Botanist's e&#8209;commerce replatform</h3>
             <p>A multi-state dispensary unified its tech stack with Dutchie, so menus, products and discounts matched across every platform for one consistent customer experience.</p>
             <div class="kpis"><div><b>+49%</b><span>new online customers</span></div><div><b>+55%</b><span>organic clicks to menus</span></div><div><b>+24%</b><span>transactions</span></div></div>
-            <span class="go">Read the case study ↗</span>
+            <span class="role">My role: Customer interview, writing and editing</span>
+          <span class="go">Read the case study ↗</span>
           </div>
         </a>
         <div class="more"><a class="btn" href="#work-case-studies">See more case studies</a></div>
       </div>
       <div class="col">
         <a class="card" href="https://dutchie.com/business/dutchie-monthly-product-updates/august-2026-monthly-product-update" target="_blank" rel="noopener">
-          <div class="img"><img class="crop" src="images/august-update.jpg" alt="Redesigned Dutchie mobile app on a phone with conversion stats" loading="lazy"></div>
+          <div class="img"><img class="crop" src="images/august-update.jpg" alt="Redesigned Dutchie mobile app on a phone with conversion stats" loading="lazy" decoding="async"></div>
           <div class="txt">
             <span class="kind">Product launch</span>
             <h3>August 2026 product update</h3>
             <p>Introducing the rebuilt Dutchie mobile app, plus eight platform updates across inventory, loyalty and e-commerce.</p>
-            <div class="kpis"><div><b>54%</b><span>higher app conversion</span></div><div><b>88%</b><span>of adopters reorder</span></div><div><b>+20%</b><span>more spend per customer</span></div></div>
-          <p class="kpinote">Mobile app stats</p>
+            <span class="role">My role: Designed, copywrote and launched it on dutchie.com.</span>
             <span class="go">Read the update ↗</span>
           </div>
         </a>
@@ -223,7 +244,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
 </style>
 <section class="page" id="about">
   <div class="wrap about">
-    <figure><img src="images/emma-about.jpg" alt="Portrait of Emma Nelson" loading="lazy"></figure>
+    <figure><img src="images/emma-about.jpg" alt="Portrait of Emma Nelson" loading="lazy" decoding="async"></figure>
     <div>
       <h2>Nice to meet you, I'm <span class="nowrap">Emma<svg class="smile" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="10.3"/><path d="M9 9.4v.7" stroke-width="1.8"/><path class="eye" d="M15 9.4v.7" stroke-width="1.8"/><path class="wk" d="M13.5 10c.8.6 2.1.6 2.9 0"/><path d="M8.2 14.4c1.7 1.6 5 2.1 8.1-.6"/></svg></span></h2>
       <p>I'm a digital marketer with <strong>4 years of experience across music, entertainment and tech</strong>. Currently, I'm a Marketing Specialist at Dutchie. We're a growing team, so it's all hands on deck. I manage demand generation, product and content marketing, paid and organic social, website design and SEO… just to name a few.</p>
@@ -236,10 +257,10 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
       <h3 class="lbl">Experience</h3>
       <ul class="skills xp">
         <li><b>Dutchie</b><span>Marketing Specialist</span><i>2024 to now</i></li>
-        <li><b>The Brand Savvy Collective</b><span>Social Media Marketer</span><i>2024</i></li>
-        <li><b>Breaking Sound</b><span>Social Media Marketer</span><i>2024</i></li>
-        <li><b>Decoded Entertainment</b><span>Social Media Marketing</span><i>2024</i></li>
-        <li><b>IamBRBN</b><span>Social Media Manager &amp; Content Creator</span><i>2023</i></li>
+        <li><b>The Brand Savvy Collective</b><span>Social Media Marketer <em class="fl">Freelance</em></span><i>2024</i></li>
+        <li><b>Breaking Sound</b><span>Social Media Marketer <em class="fl">Freelance</em></span><i>2024</i></li>
+        <li><b>Decoded Entertainment</b><span>Social Media Marketing <em class="fl">Freelance</em></span><i>2024</i></li>
+        <li><b>IamBRBN</b><span>Social Media Manager &amp; Content Creator <em class="fl">Freelance</em></span><i>2023</i></li>
         <li><b>Five Foot Two Productions</b><span>Production Assistant</span><i>2022 to 2023</i></li>
       </ul>
 
@@ -260,9 +281,9 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
       <h3 class="lbl">Pictures of my dogs</h3>
       <div>
       <div class="dogs">
-        <img src="images/dogs/dog-1.jpg" alt="My two dogs looking up from the rug" loading="lazy">
-        <img src="images/dogs/dog-2.jpg" alt="My black and tan pup resting on the bed" loading="lazy">
-        <img src="images/dogs/dog-3.jpg" alt="My red pup mid lick" loading="lazy">
+        <img src="images/dogs/dog-1.jpg" alt="My two dogs looking up from the rug" loading="lazy" decoding="async">
+        <img src="images/dogs/dog-2.jpg" alt="My black and tan pup resting on the bed" loading="lazy" decoding="async">
+        <img src="images/dogs/dog-3.jpg" alt="My red pup mid lick" loading="lazy" decoding="async">
       </div>
       <p style="margin-top:16px">To learn more about these dogs, contact their manager, Emma Nelson, at <a class="cert" href="mailto:echoletnelson@gmail.com">echoletnelson@gmail.com</a>.</p>
       </div>
@@ -332,7 +353,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
       <div class="stat"><b>858</b><span>Shares</span><em>+58.6%</em></div>
       <div class="stat"><b>6,521</b><span>New followers</span><em>+11%</em></div>
     </div>
-    <p class="note">339 posts published, Jan to Dec 2026, year over year. Data from HubSpot.</p>
+    <p class="note">339 posts published, Jan to Dec 2026. Data from HubSpot.</p>
     <div class="callout">
       <h3>A regulated industry, and we still <em>set the pace.</em></h3>
       <p>Cannabis is a niche industry, and most social platforms have strict rules on what we can and can't say. Despite those limits, we keep growing and pushing the envelope.</p>
@@ -346,22 +367,22 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
     <div class="lis">
       <a class="li" href="https://www.linkedin.com/feed/update/urn:li:activity:7536104888498290688" target="_blank" rel="noopener" aria-label="Event recap post on LinkedIn (opens in a new tab)">
         <span class="cap">Event recap<i>View on LinkedIn ↗</i></span>
-        <img src="images/social/mjbiz.jpg" alt="LinkedIn post wrapping up MJBiz 2026 with booth team photos" loading="lazy">
+        <img src="images/social/mjbiz.jpg" alt="LinkedIn post wrapping up MJBiz 2026 with booth team photos" loading="lazy" decoding="async">
         <div class="eng"><span><b>138</b> reactions</span><span><b>8</b> comments</span><span><b>10</b> reposts</span></div>
       </a>
       <a class="li" href="https://www.linkedin.com/feed/update/urn:li:activity:7509257938390228992" target="_blank" rel="noopener" aria-label="Customer appreciation post on LinkedIn (opens in a new tab)">
         <span class="cap">Customer appreciation<i>View on LinkedIn ↗</i></span>
-        <img src="images/social/nola.jpg" alt="LinkedIn post celebrating NOLA Cannabis Co., the first dispensary in the French Quarter" loading="lazy">
+        <img src="images/social/nola.jpg" alt="LinkedIn post celebrating NOLA Cannabis Co., the first dispensary in the French Quarter" loading="lazy" decoding="async">
         <div class="eng"><span><b>201</b> reactions</span><span><b>17</b> comments</span><span><b>8</b> reposts</span></div>
       </a>
       <a class="li" href="https://www.linkedin.com/feed/update/urn:li:activity:7508548544581169152" target="_blank" rel="noopener" aria-label="Company culture post on LinkedIn (opens in a new tab)">
         <span class="cap">Company culture<i>View on LinkedIn ↗</i></span>
-        <img src="images/social/camp-dutchie.jpg" alt="LinkedIn post with a Camp Dutchie summer recap video" loading="lazy">
+        <img src="images/social/camp-dutchie.jpg" alt="LinkedIn post with a Camp Dutchie summer recap video" loading="lazy" decoding="async">
         <div class="eng"><span><b>141</b> reactions</span><span><b>11</b> comments</span><span><b>33</b> reposts</span></div>
       </a>
       <a class="li" href="https://www.linkedin.com/posts/getdutchie_moving-cannabis-to-schedule-iii-represents-activity-7407492254325514240-T3tR" target="_blank" rel="noopener" aria-label="Industry news post on LinkedIn (opens in a new tab)">
         <span class="cap">Industry news<i>View on LinkedIn ↗</i></span>
-        <img src="images/social/rescheduling.jpg" alt="LinkedIn post on cannabis rescheduling and what it means for the industry" loading="lazy">
+        <img src="images/social/rescheduling.jpg" alt="LinkedIn post on cannabis rescheduling and what it means for the industry" loading="lazy" decoding="async">
         <div class="eng"><span><b>138</b> reactions</span><span><b>4</b> comments</span><span><b>49</b> reposts</span></div>
       </a>
     </div>
@@ -399,6 +420,8 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
 .ptop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px;padding-top:20px;border-top:2px solid var(--ink)}
 .ptop h3{font-size:clamp(24px,2.6vw,32px);margin:6px 0 8px}
 .ptop p{color:var(--mute);max-width:620px;font-size:15px}
+.pdet{display:grid;gap:10px;margin-top:14px;max-width:620px}.pdet div{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline}.pdet dt{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}.pdet dd{margin:0;font-size:15px;color:var(--ink)}.ptop p.phint{margin-top:12px;font-size:13px}
+@media(max-width:600px){.pdet div{grid-template-columns:1fr;gap:2px}}
 .flipbtns{display:flex;gap:8px;flex:none}
 .fb{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
 .fb:hover{border-color:var(--ink)}
@@ -485,19 +508,19 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
   <div class="wrap">
     <div class="head">
       <h2>Selected work</h2>
-      <p class="lead">Long-form content written to rank, convert and make products easy to understand.</p>
+      <p class="lead">Campaigns, design, customer stories and video, from first draft to launch.</p>
     </div>
     <div class="cats">
       <a class="cat" href="#work-design">
-        <div class="img"><img src="images/booklet/p01.jpg" style="object-position:50% 30%" alt="" loading="lazy"></div>
+        <div class="img"><img src="images/booklet/p01.jpg" style="object-position:50% 30%" alt="" loading="lazy" decoding="async"></div>
         <div class="txt"><h3>Design, Copywriting &amp; Campaigns</h3><p>Launch campaigns, print collateral, email and social graphics.</p><span class="n">9 examples →</span></div>
       </a>
       <a class="cat" href="#work-case-studies">
-        <div class="img"><img src="images/botanist.jpg" alt="" loading="lazy"></div>
+        <div class="img"><img src="images/botanist.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="txt"><h3>Case studies</h3><p>Customer stories that turn wins into proof for prospects.</p><span class="n">3 examples →</span></div>
       </a>
       <a class="cat" href="#work-video">
-        <div class="img"><img src="media/camp-dutchie-poster.jpg" alt="" loading="lazy"></div>
+        <div class="img"><img src="media/camp-dutchie-poster.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="txt"><h3>Video</h3><p>Customer stories, partnerships, product launches, event recaps and culture.</p><span class="n">6 examples →</span></div>
       </a>
     </div>
@@ -509,10 +532,11 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
     <div class="head">
       <h2>Case studies</h2>
       <p class="lead">Customer stories that turn wins into proof for prospects.</p>
+      <span class="role">My role on every case study: customer interview, writing and editing</span>
     </div>
     <div class="cards">
       <a class="card" href="https://dutchie.com/business/cannabis-retail-case-studies-customer-stories/the-botanist-e-commerce-pro-replatform-49-new-customers" target="_blank" rel="noopener">
-        <div class="img"><img src="images/botanist.jpg" alt="The Botanist budtenders at the dispensary counter" loading="lazy"></div>
+        <div class="img"><img src="images/botanist.jpg" alt="The Botanist budtenders at the dispensary counter" loading="lazy" decoding="async"></div>
         <div class="txt">
           <span class="kind">Case study</span>
           <h3>The Botanist's e&#8209;commerce replatform</h3>
@@ -522,7 +546,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
         </div>
       </a>
       <a class="card" href="https://dutchie.com/business/cannabis-retail-case-studies-customer-stories/the-highly-connected-doubled-online-orders" target="_blank" rel="noopener">
-        <div class="img"><img src="images/highly-connected.jpg" alt="The Highly Connected team in their Ithaca dispensary" style="object-position:50% 8%" loading="lazy"></div>
+        <div class="img"><img src="images/highly-connected.jpg" alt="The Highly Connected team in their Ithaca dispensary" style="object-position:50% 8%" loading="lazy" decoding="async"></div>
         <div class="txt">
           <span class="kind">Case study</span>
           <h3>The Highly Connected doubled online orders</h3>
@@ -532,7 +556,7 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
         </div>
       </a>
       <a class="card" href="https://dutchie.com/business/cannabis-retail-case-studies-customer-stories/how-pecos-valley-productions-unified-17-dispensaries-on-dutchie" target="_blank" rel="noopener">
-        <div class="img"><img src="images/pecos-valley.jpg" alt="Pecos Valley Production leadership outside their dispensary" style="object-position:50% 40%" loading="lazy"></div>
+        <div class="img"><img src="images/pecos-valley.jpg" alt="Pecos Valley Production leadership outside their dispensary" style="object-position:50% 40%" loading="lazy" decoding="async"></div>
         <div class="txt">
           <span class="kind">Case study</span>
           <h3>How Pecos Valley Production unified 17 dispensaries</h3>
@@ -552,14 +576,14 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
       <p class="lead">Customer stories, partnerships, product launches, event recaps and culture.</p>
     </div>
     <div class="v16s">
-      <figure class="v16"><video src="media/customer-case-study.mp4" poster="media/customer-case-study-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Customer case study</b><span>Dutchie</span></figcaption></figure>
-      <figure class="v16"><video src="media/built-for-this.mp4" poster="media/built-for-this-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Product launch: Digital Signage</b><span>Dutchie · Built for This</span></figcaption></figure>
-      <figure class="v16"><video src="media/camp-dutchie.mp4" poster="media/camp-dutchie-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Company culture: Camp Dutchie</b><span>Dutchie</span></figcaption></figure>
+      <figure class="v16"><video src="media/customer-case-study.mp4" data-poster="media/customer-case-study-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Customer case study</b><span>Dutchie</span><span class="role">My role: Concept, script and edit direction</span></figcaption></figure>
+      <figure class="v16"><video src="media/built-for-this.mp4" data-poster="media/built-for-this-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Product launch: Digital Signage</b><span>Dutchie · Built for This</span><span class="role">My role: Launch strategy and script</span></figcaption></figure>
+      <figure class="v16"><video src="media/camp-dutchie.mp4" data-poster="media/camp-dutchie-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Company culture: Camp Dutchie</b><span>Dutchie</span><span class="role">My role: Concept and edit</span></figcaption></figure>
     </div>
     <div class="vids">
-      <figure class="vid"><video src="media/mjbiz-recap.mp4" poster="media/mjbiz-recap-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Event recap and customer testimonials: MJBiz 2026</b><span>Dutchie</span></figcaption></figure>
-      <figure class="vid wide"><video src="media/lpp-testimonial.mp4" poster="media/lpp-testimonial-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Partnership testimonial: Last Prisoner Project</b><span>Stephanie Shepard, Executive Director · <a href="https://www.lastprisonerproject.org" target="_blank" rel="noopener">lastprisonerproject.org ↗</a></span></figcaption></figure>
-      <figure class="vid wide"><video src="media/halloween-data.mp4" poster="media/halloween-data-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Holiday data animation, Halloween 2026</b><span>Dutchie</span></figcaption></figure>
+      <figure class="vid"><video src="media/mjbiz-recap.mp4" data-poster="media/mjbiz-recap-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Event recap and customer testimonials: MJBiz 2026</b><span>Dutchie</span><span class="role">My role: On-site capture and edit</span></figcaption></figure>
+      <figure class="vid wide"><video src="media/lpp-testimonial.mp4" data-poster="media/lpp-testimonial-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Partnership testimonial: Last Prisoner Project</b><span>Stephanie Shepard, Executive Director · <a href="https://www.lastprisonerproject.org" target="_blank" rel="noopener">lastprisonerproject.org ↗</a></span><span class="role">My role: Interview and edit</span></figcaption></figure>
+      <figure class="vid wide"><video src="media/halloween-data.mp4" data-poster="media/halloween-data-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Holiday data animation, Halloween 2026</b><span>Dutchie</span><span class="role">My role: Data story and animation brief</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -572,16 +596,16 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
     </div>
 
     <div class="piece">
-      <div class="ptop"><div><span class="kind">Campaign · Product launch</span><h3>Digital Signage early access launch</h3><p>An early access launch campaign for Dutchie Digital Signage across video, social and the monthly product update.<span class="pmore"> The email alone drove 16 closed-won deals in the two months following launch.</span></p></div></div>
+      <div class="ptop"><div><span class="kind">Campaign · Product launch</span><h3>Digital Signage early access launch</h3><p>An early access launch campaign for Dutchie Digital Signage across video, social and the monthly product update.</p><dl class="pdet pmore"><div><dt>What I did</dt><dd>Led the launch. Wrote the email, social carousel and blog feature, and worked with product and sales on the launch video.</dd></div><div><dt>Results</dt><dd>16 closed-won deals from the email alone in the two months after launch.</dd></div></dl></div></div>
       <div class="cgrid">
         <div>
         <p class="sublbl">Launch video</p>
-        <figure class="cvid"><video src="media/built-for-this.mp4" poster="media/built-for-this-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Built for This</b><span>5 min</span></figcaption></figure>
+        <figure class="cvid"><video src="media/built-for-this.mp4" data-poster="media/built-for-this-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Built for This</b><span>5 min</span></figcaption></figure>
         </div>
         <div>
         <p class="sublbl">Blog feature</p>
         <a class="cupd" href="https://dutchie.com/business/dutchie-monthly-product-updates/november-2026-monthly-product-update" target="_blank" rel="noopener">
-          <img src="images/signage/update-header.jpg" alt="November 2026 product update header: Digital Signage, digital menu boards curated for your store" loading="lazy">
+          <img src="images/signage/update-header.jpg" alt="November 2026 product update header: Digital Signage, digital menu boards curated for your store" loading="lazy" decoding="async">
           <div class="ctxt">
             <span class="kind">Product update</span>
             <h4>November 2026 product update</h4>
@@ -595,80 +619,80 @@ nav .navli{display:flex;align-items:center;margin-left:6px;padding-left:16px;bor
       <div>
       <p class="sublbl">Social carousel · 5 slides</p>
       <div class="slides" id="slides" tabindex="0" aria-label="Social carousel slides, use the arrows to flip through">
-          <img src="images/signage/slide1.jpg" alt="Digital Signage social carousel, slide 1 of 5" loading="lazy">
-          <img src="images/signage/slide2.jpg" alt="Digital Signage social carousel, slide 2 of 5" loading="lazy">
-          <img src="images/signage/slide3.jpg" alt="Digital Signage social carousel, slide 3 of 5" loading="lazy">
-          <img src="images/signage/slide4.jpg" alt="Digital Signage social carousel, slide 4 of 5" loading="lazy">
-          <img src="images/signage/slide5.jpg" alt="Digital Signage social carousel, slide 5 of 5" loading="lazy">
+          <img src="images/signage/slide1.jpg" alt="Digital Signage social carousel, slide 1 of 5" loading="lazy" decoding="async">
+          <img src="images/signage/slide2.jpg" alt="Digital Signage social carousel, slide 2 of 5" loading="lazy" decoding="async">
+          <img src="images/signage/slide3.jpg" alt="Digital Signage social carousel, slide 3 of 5" loading="lazy" decoding="async">
+          <img src="images/signage/slide4.jpg" alt="Digital Signage social carousel, slide 4 of 5" loading="lazy" decoding="async">
+          <img src="images/signage/slide5.jpg" alt="Digital Signage social carousel, slide 5 of 5" loading="lazy" decoding="async">
       </div>
       <div class="snav"><button type="button" class="fb" id="slPrev" aria-label="Previous slide">←</button><button type="button" class="fb" id="slNext" aria-label="Next slide">→</button><span id="slCount" aria-live="polite">1 of 5</span></div>
       </div>
       <div>
       <p class="sublbl">Launch email</p>
-      <div class="mail-frame" tabindex="0" aria-label="Digital Signage email preview, scroll to read"><img src="images/signage/digital-signage-email.jpg" alt="Digital Signage launch email: digital menu boards curated for your store, request early access, see it in action with senior product manager Dylan Feiner" loading="lazy"></div>
+      <div class="mail-frame" tabindex="0" aria-label="Digital Signage email preview, scroll to read"><img src="images/signage/digital-signage-email.jpg" alt="Digital Signage launch email: digital menu boards curated for your store, request early access, see it in action with senior product manager Dylan Feiner" loading="lazy" decoding="async"></div>
       </div>
       </div>
     </div>
 
     <div class="piece">
-      <div class="ptop">
-        <div><span class="kind">Print</span><h3>Sales leave-behind booklet</h3><p>A take-home guide the Dutchie sales team hands out at events and sends to customers and prospects. It walks through the full platform, from POS and e-commerce to customer stories and integrations. Click any page to enlarge it.</p></div>
-        <div class="flipbtns"><button type="button" class="fb" data-dir="-1" aria-label="Previous pages">←</button><button type="button" class="fb" data-dir="1" aria-label="Next pages">→</button></div>
-      </div>
-      <div class="flip" id="booklet" tabindex="0" aria-label="Booklet pages, scroll sideways">
-        <img src="images/booklet/p01.jpg" alt="Booklet page 1 of 24" loading="lazy">
-        <img src="images/booklet/p02.jpg" alt="Booklet page 2 of 24" loading="lazy">
-        <img src="images/booklet/p03.jpg" alt="Booklet page 3 of 24" loading="lazy">
-        <img src="images/booklet/p04.jpg" alt="Booklet page 4 of 24" loading="lazy">
-        <img src="images/booklet/p05.jpg" alt="Booklet page 5 of 24" loading="lazy">
-        <img src="images/booklet/p06.jpg" alt="Booklet page 6 of 24" loading="lazy">
-        <img src="images/booklet/p07.jpg" alt="Booklet page 7 of 24" loading="lazy">
-        <img src="images/booklet/p08.jpg" alt="Booklet page 8 of 24" loading="lazy">
-        <img src="images/booklet/p09.jpg" alt="Booklet page 9 of 24" loading="lazy">
-        <img src="images/booklet/p10.jpg" alt="Booklet page 10 of 24" loading="lazy">
-        <img src="images/booklet/p11.jpg" alt="Booklet page 11 of 24" loading="lazy">
-        <img src="images/booklet/p12.jpg" alt="Booklet page 12 of 24" loading="lazy">
-        <img src="images/booklet/p13.jpg" alt="Booklet page 13 of 24" loading="lazy">
-        <img src="images/booklet/p14.jpg" alt="Booklet page 14 of 24" loading="lazy">
-        <img src="images/booklet/p15.jpg" alt="Booklet page 15 of 24" loading="lazy">
-        <img src="images/booklet/p16.jpg" alt="Booklet page 16 of 24" loading="lazy">
-        <img src="images/booklet/p17.jpg" alt="Booklet page 17 of 24" loading="lazy">
-        <img src="images/booklet/p18.jpg" alt="Booklet page 18 of 24" loading="lazy">
-        <img src="images/booklet/p19.jpg" alt="Booklet page 19 of 24" loading="lazy">
-        <img src="images/booklet/p20.jpg" alt="Booklet page 20 of 24" loading="lazy">
-        <img src="images/booklet/p21.jpg" alt="Booklet page 21 of 24" loading="lazy">
-        <img src="images/booklet/p22.jpg" alt="Booklet page 22 of 24" loading="lazy">
-        <img src="images/booklet/p23.jpg" alt="Booklet page 23 of 24" loading="lazy">
-        <img src="images/booklet/p24.jpg" alt="Booklet page 24 of 24" loading="lazy">
-      </div>
-    </div>
-
-    <div class="piece">
-      <div class="ptop"><div><span class="kind">Campaign · Holiday</span><h3>Green Wednesday holiday campaign</h3><p>An industry holiday email that used timing and channel data to drive feature adoption among L&amp;M customers and book demos.<span class="pmore"> 3 closed-won deals followed the single email send.</span></p></div></div>
+      <div class="ptop"><div><span class="kind">Campaign · Holiday</span><h3>Green Wednesday holiday campaign</h3><p>An industry holiday email that used timing and channel data to drive feature adoption among Loyalty and Marketing customers and book demos.</p><dl class="pdet pmore"><div><dt>What I did</dt><dd>Pulled the timing and channel data, wrote the prospect and customer versions of the email, and created the social animation.</dd></div><div><dt>Results</dt><dd>3 closed-won deals from a single email send.</dd></div></dl></div></div>
       <div class="hgrid">
         <div>
           <div class="etabs" role="tablist" aria-label="Email version">
             <button type="button" role="tab" aria-selected="true" data-src="images/green-wednesday-email.jpg" data-alt="Green Wednesday prospect email: start sooner to reach further, send earlier across channels, triggered messages get clicked 1.5 to 2.5 times more, campaign ideas and a book a demo button">Prospect email</button>
             <button type="button" role="tab" aria-selected="false" data-src="images/green-wednesday-email-customer.jpg" data-alt="Green Wednesday customer email: start sooner to reach further, triggered messages, an abandoned cart waterfall campaign video, meet with your account manager and DNS setup tips">Customer email</button>
           </div>
-          <div class="mail-frame" id="gwFrame" tabindex="0" aria-label="Email preview, scroll to read"><img id="gwEmail" src="images/green-wednesday-email.jpg" alt="Green Wednesday prospect email: start sooner to reach further, send earlier across channels, triggered messages get clicked 1.5 to 2.5 times more, campaign ideas and a book a demo button" loading="lazy"></div>
+          <div class="mail-frame" id="gwFrame" tabindex="0" aria-label="Email preview, scroll to read"><img id="gwEmail" src="images/green-wednesday-email.jpg" alt="Green Wednesday prospect email: start sooner to reach further, send earlier across channels, triggered messages get clicked 1.5 to 2.5 times more, campaign ideas and a book a demo button" loading="lazy" decoding="async"></div>
         </div>
         <div>
         <p class="sublbl">Social animation</p>
-        <figure class="gwv"><video src="media/green-wednesday-social.mp4" poster="media/green-wednesday-social-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Green Wednesday</b><span>Industry data report</span></figcaption></figure>
+        <figure class="gwv"><video src="media/green-wednesday-social.mp4" data-poster="media/green-wednesday-social-poster.jpg" controls playsinline preload="none"></video><figcaption><b>Green Wednesday</b><span>Industry data report</span></figcaption></figure>
         </div>
       </div>
     </div>
 
     <div class="piece">
-      <div class="ptop"><div><span class="kind">Social</span><h3>Social graphics</h3></div></div>
+      <div class="ptop">
+        <div><span class="kind">Print</span><h3>Sales leave-behind booklet</h3><p>A take-home guide the Dutchie sales team hands out at events and sends to customers and prospects.<span class="pmore"> It walks through the full platform, from POS and e-commerce to customer stories and integrations.</span></p><dl class="pdet pmore"><div><dt>What I did</dt><dd>Designed and wrote the booklet with input from the sales team.</dd></div></dl><p class="pmore phint">Click any page to enlarge it.</p></div>
+        <div class="flipbtns"><button type="button" class="fb" data-dir="-1" aria-label="Previous pages">←</button><button type="button" class="fb" data-dir="1" aria-label="Next pages">→</button></div>
+      </div>
+      <div class="flip" id="booklet" tabindex="0" aria-label="Booklet pages, scroll sideways">
+        <img src="images/booklet/p01.jpg" alt="Booklet page 1 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p02.jpg" alt="Booklet page 2 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p03.jpg" alt="Booklet page 3 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p04.jpg" alt="Booklet page 4 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p05.jpg" alt="Booklet page 5 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p06.jpg" alt="Booklet page 6 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p07.jpg" alt="Booklet page 7 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p08.jpg" alt="Booklet page 8 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p09.jpg" alt="Booklet page 9 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p10.jpg" alt="Booklet page 10 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p11.jpg" alt="Booklet page 11 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p12.jpg" alt="Booklet page 12 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p13.jpg" alt="Booklet page 13 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p14.jpg" alt="Booklet page 14 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p15.jpg" alt="Booklet page 15 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p16.jpg" alt="Booklet page 16 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p17.jpg" alt="Booklet page 17 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p18.jpg" alt="Booklet page 18 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p19.jpg" alt="Booklet page 19 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p20.jpg" alt="Booklet page 20 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p21.jpg" alt="Booklet page 21 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p22.jpg" alt="Booklet page 22 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p23.jpg" alt="Booklet page 23 of 24" loading="lazy" decoding="async">
+        <img src="images/booklet/p24.jpg" alt="Booklet page 24 of 24" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <div class="piece">
+      <div class="ptop"><div><span class="kind">Social</span><h3>Social graphics</h3><dl class="pdet pmore"><div><dt>What I did</dt><dd>Designed and wrote graphics for events, launches, case studies and industry news.</dd></div></dl></div></div>
     <div class="posts">
-      <img src="images/post-case-study.jpg" alt="Instagram post: Pecos Valley case study" loading="lazy">
-      <img src="images/post-420.jpg" alt="Instagram post: Beyond the 4/20 rush" loading="lazy">
-      <img src="images/post-april-updates.jpg" alt="Instagram post: April product updates" loading="lazy">
-      <img src="images/post-hall-of-flowers.jpg" alt="Instagram post: Hall of Flowers" loading="lazy">
-      <img src="images/post-nexus-webinar.jpg" alt="Social post: See Nexus and Dex in action, live webinar with Dutchie's CEO, CTO and a senior product manager" loading="lazy">
-      <img src="images/post-round-up.jpg" alt="Social post: Round Up the Change this holiday season, with partners Dutchie and Last Prisoner Project" loading="lazy">
+      <img src="images/post-case-study.jpg" alt="Instagram post: Pecos Valley case study" loading="lazy" decoding="async">
+      <img src="images/post-420.jpg" alt="Instagram post: Beyond the 4/20 rush" loading="lazy" decoding="async">
+      <img src="images/post-april-updates.jpg" alt="Instagram post: April product updates" loading="lazy" decoding="async">
+      <img src="images/post-hall-of-flowers.jpg" alt="Instagram post: Hall of Flowers" loading="lazy" decoding="async">
+      <img src="images/post-nexus-webinar.jpg" alt="Social post: See Nexus and Dex in action, live webinar with Dutchie's CEO, CTO and a senior product manager" loading="lazy" decoding="async">
+      <img src="images/post-round-up.jpg" alt="Social post: Round Up the Change this holiday season, with partners Dutchie and Last Prisoner Project" loading="lazy" decoding="async">
     </div>
     </div>
   </div>
@@ -759,6 +783,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     const id = location.hash.slice(1);
     const page = pages.find(p => p.id === id) || pages[0];
     pages.forEach(p => p.classList.toggle('on', p === page));
+    page.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
     document.querySelectorAll('.page:not(.on) video').forEach(v => v.pause());
     const tab = parent[page.id] || page.id;
     tabs.forEach(t => t.toggleAttribute('aria-current', t.getAttribute('href') === '#' + tab));
